@@ -19,11 +19,11 @@ use std::sync::OnceLock;
 
 use xilem::masonry::layout::{AsUnit, Length};
 use xilem::masonry::peniko::Color;
-use xilem::style::Style;
-use xilem::view::{
+use xilem::style::{FontWeight, Style};
+use xilem::views::{
     button, flex_col, flex_row, label, portal, text_input, CrossAxisAlignment, FlexExt,
 };
-use xilem::{EventLoop, WidgetView, WindowOptions, Xilem};
+use xilem::{EventLoop, WidgetView, WindowOptions, XilemApp, XilemAppParams};
 
 use xilem_material_icons::{icons, FONT_DATA, FONT_FAMILY, ICON_SIZE_LG};
 
@@ -175,7 +175,7 @@ fn tab_button(
         flex_row((
             label(label_text.to_string())
                 .text_size(12.0)
-                .weight(xilem::FontWeight::BOLD)
+                .weight(FontWeight::BOLD)
                 .color(fg),
             label(format!("{}", count))
                 .text_size(11.0)
@@ -236,7 +236,7 @@ fn app_logic(state: &mut AppState) -> impl WidgetView<AppState> {
             .color(ACCENT),
         label("Material Icons Gallery")
             .text_size(20.0)
-            .weight(xilem::FontWeight::BOLD)
+            .weight(FontWeight::BOLD)
             .color(TEXT_COLOR),
         label(format!("{cat_name}: {shown} / {total_in_tab}"))
             .text_size(12.0)
@@ -322,7 +322,7 @@ fn app_logic(state: &mut AppState) -> impl WidgetView<AppState> {
 }
 
 fn main() {
-    let app = Xilem::new_simple(
+    let params = XilemAppParams::new(
         AppState::default(),
         app_logic,
         WindowOptions::new("Material Icons Gallery")
@@ -330,5 +330,5 @@ fn main() {
     )
     .with_font(FONT_DATA.to_vec());
 
-    app.run_in(EventLoop::with_user_event()).unwrap();
+    XilemApp::run(params, EventLoop::with_user_event()).unwrap();
 }

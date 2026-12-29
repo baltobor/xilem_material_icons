@@ -15,11 +15,12 @@ xilem_material_icons = "0.1"
 
 ```rust
 use xilem_material_icons::{FONT_DATA, icon, icons};
-use xilem::masonry::vello::peniko::Color;
+use xilem::masonry::peniko::Color;
+use xilem::{WindowOptions, XilemAppParams};
 
 // Register font when creating your app
-let app = Xilem::new(state, app_logic)
-    .with_font(FONT_DATA);
+let params = XilemAppParams::new(state, app_logic, WindowOptions::new("My App"))
+    .with_font(FONT_DATA.to_vec());
 
 // Use the icon view
 icon(icons::FOLDER).build()

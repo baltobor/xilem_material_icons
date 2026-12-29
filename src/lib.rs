@@ -19,8 +19,8 @@
 //! ```rust,ignore
 //! use xilem_material_icons::{FONT_DATA, icon, icons};
 //!
-//! let app = Xilem::new(state, logic)
-//!     .with_font(FONT_DATA);
+//! let params = XilemAppParams::new(state, logic, WindowOptions::new("My App"))
+//!     .with_font(FONT_DATA.to_vec());
 //!
 //! // Use icons in any view
 //! icon(icons::FOLDER)
@@ -39,16 +39,16 @@
 //! Until xilem provides a per-window font hook, callers that open secondary
 //! windows must ensure icons appear in the initial window set so the font
 //! context is populated, or register the font explicitly for each window via
-//! `Xilem::with_on_start` and `MasonryState::roots()`.
+//! `XilemAppParams::with_on_start`.
 
 use xilem::masonry::peniko::Color;
 use xilem::style::Style;
-use xilem::view::label;
+use xilem::views::label;
 use xilem::AnyWidgetView;
 
 /// The Material Symbols Outlined font data (TTF format).
 ///
-/// Pass this to `Xilem::with_font()` to register the font for your app.
+/// Pass this to `XilemAppParams::with_font()` to register the font for your app.
 pub const FONT_DATA: &[u8] = include_bytes!("../assets/MaterialSymbolsOutlined.ttf");
 
 /// The font family name to use with labels.
